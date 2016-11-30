@@ -6,38 +6,38 @@ The modules include (Click the link on each one to see API / configurable detail
 #### [KSPWheelBase](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelBase)
   * The base module controls all suspension functionality, manages wheel-collider instances, and issues update calls to submodules.
 
-#### [KSPWheelRotation]()
+#### [KSPWheelRotation](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelRotation)
   * Updates visible wheel mesh rotation according to wheel RPM.
 
-#### [KSPWheelSuspension]()
+#### [KSPWheelSuspension](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelSuspension)
   * Updates visible suspension mesh.
 
-#### [KSPWheelSteering]()
+#### [KSPWheelSteering](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelSteering)
   * Updates wheel collider steering data and visible steering transform from user input.
 
-#### [KSPWheelMotor]()
+#### [KSPWheelMotor](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelMotor)
  * Updates wheelCollider motorTorque data from user input.
 
-#### [KSPWheelBrakes]()
+#### [KSPWheelBrakes](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelBrakes)
   * Updates wheelCollider brakeTorque data from user input.
 
-#### [KSPWheelDamage]()
+#### [KSPWheelDamage](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelDamage)
  * Manages the 'damaged wheel' mesh, handles collision response.
 
-#### [KSPWheelBogey]()
+#### [KSPWheelBogey](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelBogey)
  * Manages the visible wheel bogey system.
 
-#### [KSPWheelDeployment]()
+#### [KSPWheelDeployment](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelDeployment)
  * Manages retract/deploy animations, and disabling of wheel functionality when in non-deployed state.
 
-#### [KSPWheelTracks]()
+#### [KSPWheelTracks](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelTracks)
 * Manages torque, brake, and rmp for multiple wheels and updates track mesh texture coordinates.
 
-#### [KSPWheelTransformRemoval]()
+#### [KSPWheelTransformRemoval](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelTransformRemoval)
 * Removes specified transforms from a model.
 
-#### [KSPWheelRepulsor]()
+#### [KSPWheelRepulsor](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelRepulsor)
 * Adds adjustable suspension travel gui control.
 
-#### [KSPWheelDebug]()
+#### [KSPWheelDebug](https://github.com/shadowmage45/KSPWheel/wiki/PartModules-%E2%80%90-KSPWheelDebug)
 * This optional module adds tons of debug information and controls to the GUI.
