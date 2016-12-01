@@ -1,0 +1,1 @@
+Adds sound handling for motor, rolling, and slip sound effects.  Uses standard KSP EFFECTS setup.
