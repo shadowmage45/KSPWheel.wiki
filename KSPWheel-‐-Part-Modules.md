@@ -1,69 +1,81 @@
-## TODO
+## Part Modules
 
-#### General
-* **Figure out best default scaling powers for...everything...**
-* Investigate if wheels should be made a bit more configurable
-  * select 'light/med/heavy' structure 
-    * adjust impact tolerance and stress tolerance
-    * effects part mass directly
-    * light and heavy both cost more, med uses default cost
-  * select 'spiked/soft/med/hard' wheel type 
-    * adjusts friction output, max safe speed, and wheel persistent wear rate
-    * does not effect part mass or cost
-  * some other method to adjust max safe speed of the wheel, that comes with some other negative tradeoff (mass, cost, heat tolerance, ??)
+### Base Module
+The base module is responsible for organizing and linking together of wheel sub-modules.  Each sub-module is responsible for a single function for one or more wheel colliders that are defined in the base module.
 
 #### KSPWheelBase
-* Add methods to disable/remove most/all colliders from the part, except those needed
-  * This is a workaround for some of the funny rigging that other mod parts use.
-* check how 'manual suspension' effects various features -- do things still work with it enabled?
-* continue investigations of zero-suspension setups
-  * best way to manipulate external colliders safely - does assigning a material result in an allocation?  How about querying a material?
-  * what else is effected by the change in collider mechanics?
-    * anything resting on that terrain or static should be effected, but how bad? Is it even noticeable?
-  * what are the settings of the default (no material), and what are the settings of the terrain that has a material?
+* Manages a group of submodules
+* Controls spring and damper ratio for all wheels that it manages
+* Handles physics updating of wheel collider instances
+* Multiple KSPWheelBase may be present on a part, each responsible for its own group of sub-modules
+
+----
+
+### Per-Wheel Modules
+These modules use the 'wheelIndex' defined in the sub-module to determine which wheel-collider from their base module they use for data (suspension, steering, rotation, motor).  Uses the 'baseModuleIndex' to determine which base-module to be linked to.
 
 #### KSPWheelSuspension
+* Updates a visible suspension mesh to follow the wheel position as determined by the wheel collider.  
+* Also manages lerping of suspension meshes during deployment animations.
+* Manages landing-leg 'locked suspension' mechanics.
 
 #### KSPWheelSteering
+* Queries raw input state for steering, manipulates input from limit and response values, determines resultant wheel steering angle, and updates a single wheel collider with that steering information.
+
+#### KSPWheelRotation
+* Manages the wheel rotation for a single wheel-collider.  Rotates a visible wheel mesh according to the calculated RPM of the wheel collider.
 
 #### KSPWheelMotor
-* Add handling for motor response curve/throttle response/spool-up?
-* Check for water contact and submersion depth
-  * Add some manual force output for some wheels/tracks as they are usable as 'paddle wheels'
-* When reversing motor at high rpm, should it put out more power?
-* When integrating motor values -- only subtract brake torque from motor torque if they would act in opposite directions.
-* Regenerative braking?
-  * Configurable regenerative efficiency factor
-  * Examine long force when motor not engaged, convert back to torque (or convert back into kw/kj/ec?)
+* Queries raw input state for motor, manipulates input from limit and response values, determines resultant torque output for a single wheel and updates wheel collider with that information, as well as managing EC draw for that wheel.
 
 #### KSPWheelBrakes
-
-#### KSPWheelDamage
-* Implement 'advanced' persistent wheel wear model based on speed, load, and slip
-* Add flight-logging of break and repair events.
-* KF-small wheel at 200% scale will 'jump' when repaired.  Likely a collider issue
-* Fix the settings menu values for damage.
+* Queries raw input state for brakes, manipulates input from limit and response values, determines resultant torque output for a single wheel, and updates wheel collider with that information.
 
 #### KSPWheelBogey
-* handle lerp of bogey pre-retract animation being played (delay animation until retracted)
-  * no clue where to best handle this
-
-#### KSPWheelDeployment
-* Make sure 'lights' action group is enabled and/or light is enabled in the lights module before turning the actual light on and off.
-
-#### KSPWheelTracks
-* **Overall traction on tracks seems rather low; hard to climb slopes.  A very low powered 4x4 was climbing better than more powerful mole tracks.  Could simply be unbalanced configs / unconfigured values.**
-
-#### KSPWheelWaterPropulsion
+* Manages a wheel or landing legs 'foot'.  Points it at the ground.
 
 #### KSPWheelRepulsor
+* Special module intended for KF repulsors.
+* Updates suspension length and spring force based on power state and user configuration.
+* Animates the repulsor grid texture
+* Handles repulsor sound-effects based on power use.
+* Handles force application when floating on water.
+* Handles EC use based on current supported mass.
+
+----
+
+### Per-Base Modules
+These modules manage the entire set of wheel-colliders that are defined in the base module.  It should not be necessary to add more than one of these per base module.
+
+#### KSPWheelDeployment
+* Manages the animation(s) for base module.  Can link together multiple animations to be played simultaneously.
+* Manages temporary 'stand-in-colliders' to enable smooth deployment of wheels and landing legs prior to wheel collider physics being enabled.
+
+#### KSPWheelTracks
+* Special sub-class extension of motor-module.
+* Manages updating of tracks textures
+* Manages averaging of motor and brake input across multiple wheel collider instances, keeping torque and RPM in synch across the entire set.
+
+#### KSPWheelDamage
+* Checks for load and speed, updates wheel damage state.
+* Manages both 'simple' and 'advanced' damage models.
+
+#### KSPWheelWaterPropulsion
+* Manages water-propulsion for each wheel in a base module.
+* Uses submersion depth and wheel inertia and a configurable efficiency factor to determine force output for a wheel while in the splashed state.
 
 #### KSPWheelAdjustableGear
 
+#### KSPWheelSounds
+
+#### KSPWheelDustEffects
+
 #### KSPWheelDebug
 
-## Vessel Modules
+----
 
-### KSPWheelVesselDebug
+### Vessel Modules (non-configurable)
 
-### KSPWheelVesselControl
+#### KSPWheelVesselDebug
+
+#### KSPWheelVesselControl
