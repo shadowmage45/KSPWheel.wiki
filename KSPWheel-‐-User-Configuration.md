@@ -16,6 +16,10 @@ Don't forget you can attach wheels to a heavy part and then offset them to the p
 
 ## Base Functions
 
+### Anti-Roll
+
+This feature is based on the concept of the [Anti-roll bar](https://en.wikipedia.org/wiki/Anti-roll_bar) found in cars, with implementation basically borrowed from [Edy](https://forum.unity.com/threads/how-to-make-a-physically-real-stable-car-with-wheelcolliders.50643/).
+
 ## Motor Functions
 
 ## Steering Functions
